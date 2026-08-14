@@ -1,0 +1,38 @@
+{
+  "name": "ajedrez-101",
+  "version": "1.1.0",
+  "description": "Aplicación local-first para aprender ajedrez en 10 niveles: tablero 3D, acertijos verificados, retos contra grandes maestros y comentarista experto. Un solo archivo HTML, sin servidor y sin internet.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ricardo Juan Morales",
+  "homepage": "https://ricardojuanmorales.github.io/ajedrez-101/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ricardojuanmorales/ajedrez-101.git"
+  },
+  "keywords": [
+    "ajedrez", "chess", "educación", "local-first", "three.js",
+    "accesibilidad", "pwa", "sin-servidor", "offline"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node src/construir.js",
+    "test": "node src/verificar.js && node src/verificar-nuevas.mjs",
+    "test:reglas": "node src/verificar.js",
+    "test:nuevas": "node src/verificar-nuevas.mjs",
+    "acertijos": "node src/generar-acertijos.js 12 40000 > src/banco-acertijos.json",
+    "sitio": "node src/construir-sitio.js",
+    "ci": "npm test && npm run build && npm run sitio",
+    "servir": "node src/servir.js",
+    "limpiar": "node -e \"import('node:fs').then(f=>{f.rmSync('dist',{recursive:true,force:true});f.rmSync('ajedrez-101.html',{force:true})})\""
+  },
+  "dependencies": {
+    "chess.js": "1.4.0",
+    "three": "0.185.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

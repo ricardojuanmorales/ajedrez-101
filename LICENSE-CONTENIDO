@@ -1,0 +1,66 @@
+Licencia del contenido pedagógico
+Creative Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+OBRA ORIGINAL
+
+  "Planificación Anual · Taller de Ajedrez · Primer ciclo"
+  Autoría: Sivael Morales
+
+MATERIAL CUBIERTO POR ESTA LICENCIA
+
+  · Los 10 principios de apertura
+  · Los 10 principios del desarrollo
+  · Los 10 principios del final del juego
+  · La fundamentación pedagógica y los objetivos generales y específicos
+  · La estructura de proyectos por estaciones (Verano, Otoño, Invierno, Primavera)
+  · El currículo de 10 niveles derivado de lo anterior
+  · Los textos de las lecciones, el quiz y los comentarios que citan estos principios
+
+Estos materiales aparecen en el código fuente principalmente en
+`src/contenido.js`, `src/comentarista.js` y `src/maestros.js`.
+
+═══════════════════════════════════════════════════════════════════════════════
+
+USTED ES LIBRE DE:
+
+  Compartir — copiar y redistribuir el material en cualquier medio o formato.
+  Adaptar   — remezclar, transformar y construir a partir del material para
+              cualquier finalidad, incluso comercial.
+
+BAJO LAS SIGUIENTES CONDICIONES:
+
+  Atribución — Debe reconocer adecuadamente la autoría de Sivael Morales,
+    proporcionar un enlace a esta licencia e indicar si se han realizado
+    cambios. Puede hacerlo de cualquier manera razonable, pero no de una manera
+    que sugiera que tiene el apoyo de la autora o lo recibe por el uso que hace.
+
+  CompartirIgual — Si remezcla, transforma o crea a partir del material, deberá
+    difundir sus contribuciones bajo la misma licencia que el original.
+
+  Sin restricciones adicionales — No puede aplicar términos legales ni medidas
+    tecnológicas que restrinjan legalmente a otros hacer cualquier uso permitido
+    por la licencia.
+
+═══════════════════════════════════════════════════════════════════════════════
+
+ATRIBUCIÓN SUGERIDA
+
+  Contenido pedagógico basado en "Planificación Anual · Taller de Ajedrez ·
+  Primer ciclo", de Sivael Morales, bajo licencia CC BY-SA 4.0.
+
+TEXTO LEGAL COMPLETO
+
+  https://creativecommons.org/licenses/by-sa/4.0/legalcode.es
+
+═══════════════════════════════════════════════════════════════════════════════
+
+NOTA
+
+El código fuente de la aplicación se distribuye por separado bajo licencia MIT.
+Véase el archivo LICENSE.
+
+Los datos históricos (fechas, campeonatos, biografías de los grandes maestros)
+son hechos de dominio público. Los textos que los explican, escritos para esta
+aplicación, se distribuyen igualmente bajo CC BY-SA 4.0.

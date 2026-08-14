@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro" data-contraste="normal" data-dislexia="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ajedrez 101 · Taller de ajedrez</title>
+<meta name="description" content="Aplicación local-first para aprender ajedrez en 10 niveles, con tablero 3D, acertijos verificados, notación oficial e historia del juego.">
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<a class="saltar" href="#lienzo">Saltar al tablero</a>
+
+<div id="app">
+  <header>
+    <div class="marca">AJEDREZ&nbsp;101<small>Taller de ajedrez · Primer ciclo</small></div>
+    <button class="btn p" id="btn-nueva">Nueva partida</button>
+    <select class="btn" id="sel-color" aria-label="Color con el que juegas">
+      <option value="w">Juego con blancas</option>
+      <option value="b">Juego con negras</option>
+      <option value="aleatorio">Color al azar</option>
+    </select>
+    <button class="btn" id="btn-deshacer" title="Deshacer la última jugada">Deshacer</button>
+    <button class="btn" id="btn-pista">Pista</button>
+    <button class="btn" id="btn-girar" title="Girar el tablero (tecla F)">Girar</button>
+    <button class="btn" id="btn-cenital" aria-pressed="false">Vista cenital</button>
+    <button class="btn" id="btn-comentarista" aria-pressed="true">Comentarista: sí</button>
+    <button class="btn" id="btn-voz" aria-pressed="false">Voz: no</button>
+    <span class="sep"></span>
+    <select class="btn" id="sel-notacion" aria-label="Idioma de la notación">
+      <option value="es">Notación español (R D T A C)</option>
+      <option value="int">Notación internacional (K Q R B N)</option>
+    </select>
+    <button class="btn" id="btn-exportar" title="Descargar tu progreso en JSON">Exportar JSON</button>
+    <label class="btn" for="in-importar" style="cursor:pointer">Importar
+      <input type="file" id="in-importar" accept="application/json,.json" hidden></label>
+    <button class="btn" id="btn-ajustes" aria-label="Ajustes de accesibilidad">Ajustes</button>
+    <button class="btn" id="btn-ayuda" aria-label="Ayuda">?</button>
+  </header>
+
+  <!-- PANEL IZQUIERDO: NOTACIÓN OFICIAL -->
+  <aside id="izq" aria-label="Notación de la partida">
+    <h2>Notación oficial</h2>
+    <div style="max-height:44vh;overflow-y:auto;border:1px solid var(--borde);border-radius:10px">
+      <table class="notacion" id="notacion-tabla">
+        <caption class="vsr">Registro de jugadas en notación algebraica</caption>
+        <thead><tr><th scope="col">#</th><th scope="col">Blancas</th><th scope="col">Negras</th></tr></thead>
+        <tbody id="notacion-cuerpo"></tbody>
+      </table>
+    </div>
+    <p class="tenue" style="margin-top:8px;font-size:.8em">Pulsa una jugada para ver esa posición. <kbd>←</kbd> <kbd>→</kbd> para recorrerlas.</p>
+
+    <h3>Material capturado</h3>
+    <div class="capturadas" id="cap-blancas" aria-label="Piezas que han capturado las blancas"></div>
+    <div class="capturadas" id="cap-negras" aria-label="Piezas que han capturado las negras"></div>
+    <p class="tenue" style="margin-top:6px">Evaluación de la posición: <strong id="evaluacion">0.0</strong> <span style="font-size:.8em">(positivo = mejor para blancas)</span></p>
+
+    <h3>Escribe tu jugada</h3>
+    <form id="form-jugada" style="display:flex;gap:6px">
+      <label class="vsr" for="in-jugada">Jugada en notación algebraica</label>
+      <input id="in-jugada" placeholder="Ej.: e4, Cf3, O-O" autocomplete="off"
+             style="flex:1;min-width:0;background:var(--panel2);color:var(--texto);border:1px solid var(--borde);border-radius:8px;padding:7px 10px">
+      <button class="btn" type="submit">Jugar</button>
+    </form>
+    <p class="tenue" style="font-size:.8em;margin-top:6px">Puedes jugar toda la partida sin ratón: escribe la jugada y pulsa Intro.</p>
+  </aside>
+
+  <!-- CENTRO: TABLERO 3D -->
+  <main id="centro">
+    <div id="lienzo" tabindex="-1"></div>
+    <div class="estado">
+      <span class="turno"><i id="turno-color" class="b"></i><span id="turno-texto">Mueven las blancas</span></span>
+      <span class="pill" id="modo-texto">Lección</span>
+      <span class="pill on" id="nivel-texto">Nivel 1</span>
+      <span class="sep" style="flex:1"></span>
+      <span class="tenue" style="font-size:.8em">Arrastra para girar · rueda para acercar</span>
+    </div>
+    <div style="padding:0 14px 12px"><div class="aviso info" id="aviso" hidden></div></div>
+    <section id="comentarios" aria-label="Comentarista experto" hidden></section>
+  </main>
+
+  <!-- PANEL DERECHO: APRENDIZAJE -->
+  <aside id="der" aria-label="Aprendizaje">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="niveles"   aria-selected="false">Niveles</button>
+      <button role="tab" data-tab="aprender"  aria-selected="true" id="tab-aprender">Aprender</button>
+      <button role="tab" data-tab="acertijos" aria-selected="false">Acertijos</button>
+      <button role="tab" data-tab="maestros"  aria-selected="false">Maestros</button>
+      <button role="tab" data-tab="historia"  aria-selected="false">Historia</button>
+      <button role="tab" data-tab="progreso"  aria-selected="false">Progreso</button>
+    </div>
+    <div id="panel-der" role="tabpanel"></div>
+  </aside>
+</div>
+
+<div id="anuncio" role="status" aria-live="polite" class="vsr"></div>
+
+<!-- Diálogos -->
+<dialog id="dlg-bienvenida">
+  <h2 style="margin-top:0">Bienvenido a Ajedrez 101</h2>
+  <p style="font-size:.92em">Una ruta de 10 niveles construida sobre la <em>Planificación Anual del Taller de Ajedrez</em>: los 30 principios de apertura, desarrollo y final del juego.</p>
+  <p style="font-size:.92em">Todo se guarda <strong>en tu propio navegador</strong>. Nada viaja a ningún servidor. Puedes exportar tu progreso a un archivo JSON cuando quieras.</p>
+  <form id="form-bienvenida">
+    <div class="fila"><label for="in-nombre">¿Cómo te llamas?</label>
+      <input id="in-nombre" placeholder="Tu nombre" style="flex:1;background:var(--panel2);color:var(--texto);border:1px solid var(--borde);border-radius:8px;padding:8px 11px"></div>
+    <button class="btn p" type="submit" style="width:100%;margin-top:8px">Empezar por el nivel 1</button>
+  </form>
+</dialog>
+
+<dialog id="dlg-corona">
+  <h2 style="margin-top:0;font-size:1em">¿En qué pieza coronas el peón?</h2>
+  <div id="corona-ops" style="display:flex;gap:8px;justify-content:center"></div>
+</dialog>
+
+<dialog id="dlg-ajustes">
+  <h2 style="margin-top:0">Accesibilidad</h2>
+  <div class="fila"><label for="sel-tema">Tema</label>
+    <select class="btn" id="sel-tema"><option value="oscuro">Oscuro</option><option value="claro">Claro</option></select></div>
+  <div class="fila"><label for="sel-contraste">Contraste</label>
+    <select class="btn" id="sel-contraste"><option value="normal">Normal</option><option value="alto">Alto contraste</option></select></div>
+  <div class="fila"><label for="sel-dislexia">Tipografía amigable con la dislexia</label>
+    <select class="btn" id="sel-dislexia"><option value="no">No</option><option value="si">Sí</option></select></div>
+  <div class="fila"><label for="in-tamano">Tamaño del texto</label>
+    <input type="range" id="in-tamano" min="0.85" max="1.6" step="0.05"></div>
+  <div class="fila"><label for="chk-animar">Animar las piezas</label>
+    <input type="checkbox" id="chk-animar"></div>
+  <hr style="border-color:var(--borde);margin:16px 0">
+  <button class="btn" id="btn-borrar">Borrar todo mi progreso</button>
+  <form method="dialog" style="margin-top:14px"><button class="btn p" style="width:100%">Cerrar</button></form>
+</dialog>
+
+<dialog id="dlg-ayuda">
+  <h2 style="margin-top:0">Cómo se usa</h2>
+  <ul style="font-size:.9em;padding-left:1.2em">
+    <li>Pulsa una pieza y luego su casilla de destino. Los círculos verdes son jugadas legales; los rojos, capturas.</li>
+    <li>Arrastra el tablero para girarlo en 3D y usa la rueda para acercarte.</li>
+    <li>Sin ratón: escribe la jugada en el panel izquierdo (<kbd>e4</kbd>, <kbd>Cf3</kbd>, <kbd>O-O</kbd>) y pulsa Intro.</li>
+    <li><kbd>←</kbd> <kbd>→</kbd> recorren la partida · <kbd>F</kbd> gira el tablero · <kbd>?</kbd> abre esta ayuda.</li>
+    <li>A partir del nivel 5 la app evalúa cada jugada tuya y te dice cuál era mejor.</li>
+  </ul>
+  <p class="tenue" style="font-size:.82em">Base pedagógica: «Planificación Anual · Taller de Ajedrez · Primer ciclo», de Sivael Morales. Reglas oficiales por chess.js (BSD-2). Render 3D por three.js (MIT).</p>
+  <form method="dialog"><button class="btn p" style="width:100%">Entendido</button></form>
+</dialog>
+
+<script type="module">/*__JS__*/</script>
+</body>
+</html>

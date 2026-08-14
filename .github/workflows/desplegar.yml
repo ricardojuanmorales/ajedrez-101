@@ -1,0 +1,82 @@
+name: Verificar y publicar
+
+# Cada push a main ejecuta las pruebas. Solo si TODAS pasan se compila y publica.
+# Un fallo en las pruebas deja el sitio anterior intacto: nunca se publica algo roto.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Si llegan varios push seguidos, solo se publica el último.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: Pruebas (75)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Reglas, acertijos y persistencia
+        run: npm run test:reglas
+
+      - name: Maestros y comentarista
+        run: npm run test:nuevas
+
+      - name: Compilar el archivo único
+        run: npm run build
+
+      - name: Comprobar que el artefacto es autocontenido
+        run: node src/comprobar-artefacto.js
+
+  publicar:
+    name: Publicar en GitHub Pages
+    needs: verificar
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Construir el sitio
+        run: npm run sitio
+
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+
+      - name: Subir el artefacto
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Desplegar
+        id: despliegue
+        uses: actions/deploy-pages@v4

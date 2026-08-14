@@ -1,0 +1,23 @@
+# Dependencias
+node_modules/
+package-lock.json.bak
+
+# Artefactos de compilación — se generan con `npm run build` y `npm run sitio`
+dist/
+ajedrez-101.html
+src/.entrada.js
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*~
+
+# Registros
+npm-debug.log*
+*.log
